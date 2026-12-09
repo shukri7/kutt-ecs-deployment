@@ -1,0 +1,21 @@
+FROM node:24-bookworm AS builder
+
+WORKDIR /app
+
+
+COPY . .
+RUN npm ci --omit=dev
+
+
+FROM node:24-bookworm-slim AS runtime
+
+WORKDIR /app
+COPY --chown=node:node rds-global-bundle.pem /app/rds-global-bundle.pem
+ENV NODE_EXTRA_CA_CERTS=/app/rds-global-bundle.pem
+
+COPY --from=builder --chown=node:node /app /app
+
+USER node
+EXPOSE 3000
+
+CMD ["npm", "start"]
