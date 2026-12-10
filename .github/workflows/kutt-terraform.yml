@@ -44,3 +44,12 @@ jobs:
       - name: Preview infrastructure changes
         run: terraform plan -input=false -no-color
         working-directory: terraform
+  deploy:
+    needs: terraform
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: terraform-production
+
+    steps:
+      - name: Deployment approval check
+        run: echo "Deployment approved"
