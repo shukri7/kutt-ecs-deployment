@@ -53,3 +53,19 @@ jobs:
     steps:
       - name: Deployment approval check
         run: echo "Deployment approved"
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::334807430877:role/GitHubActionsKuttTerraformApplyRole
+          aws-region: us-east-1
+
+      - name: Initialize Terraform
+        run: terraform init -input=false
+        working-directory: terraform
