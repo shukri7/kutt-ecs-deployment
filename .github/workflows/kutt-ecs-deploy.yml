@@ -1,0 +1,42 @@
+name: Deploy Kutt to ECS
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Git commit SHA of the Docker image in ECR"
+        required: true
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::334807430877:role/GitHubActionsKuttECSDeployRole
+          aws-region: us-east-1
+
+      - name: Prepare new ECS task definition
+        id: render-task
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition-family: kutt
+          container-name: kutt
+          image: 334807430877.dkr.ecr.us-east-1.amazonaws.com/kutt-ecs:${{ inputs.image_tag }}
+
+      - name: Deploy to ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-task.outputs.task-definition }}
+          service: kutt-service
+          cluster: kutt-cluster
+          wait-for-service-stability: true
