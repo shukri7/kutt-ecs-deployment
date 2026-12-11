@@ -69,3 +69,6 @@ jobs:
       - name: Initialize Terraform
         run: terraform init -input=false
         working-directory: terraform
+      - name: Deploy infrastructure
+        run: terraform apply -input=false -auto-approve -no-color
+        working-directory: terraform
