@@ -18,6 +18,8 @@ resource "aws_ecs_service" "kutt" {
     container_name   = "kutt"
     container_port   = 3000
   }
-
+  lifecycle {
+    ignore_changes = [task_definition]
+  }
 
 }
