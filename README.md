@@ -282,8 +282,6 @@ These document the AWS infrastructure, ECS service, load balancer, CI/CD workflo
 
 ## Acknowledgements
 
-This project was completed as part of the CoderCo ECS Accelerator.
-
 The original Kutt application was developed by the Kutt open-source community.
 
 My contributions focus on cloud infrastructure, containerization, infrastructure as code, security, CI/CD and application deployment.
