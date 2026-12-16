@@ -270,18 +270,6 @@ Deployment verification screenshots are available in the [screenshots directory]
 
 These document the AWS infrastructure, ECS service, load balancer, CI/CD workflows and running application.
 
-## Lessons Learned
-
-Through this project, I developed a stronger understanding of:
-
-- Designing secure AWS networking infrastructure.
-- Separating application deployment from infrastructure provisioning.
-- Managing infrastructure through Terraform modules and remote state.
-- Container orchestration using ECS and Fargate.
-- Optimizing Docker images for production.
-- Implementing secure authentication between GitHub Actions and AWS.
-- Managing persistent application data independently of containers.
-- Troubleshooting container failures using logs and service events.
 
 ## Future Improvements
 
